@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hotel Booking Cancellation Prediction</title>
+    <style>
+        body { font-family: Arial; padding: 30px; }
+        input, select { margin: 6px 0; padding: 6px; width: 220px; }
+        button { padding: 10px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<h2>Hotel Booking Cancellation Prediction</h2>
+
+<form method="POST" action="/">
+
+    <label>Adults</label><br>
+    <input type="number" name="no_of_adults" required><br>
+
+    <label>Children</label><br>
+    <input type="number" name="no_of_children" value="0"><br>
+
+    <label>Weekend Nights</label><br>
+    <input type="number" name="no_of_weekend_nights" required><br>
+
+    <label>Week Nights</label><br>
+    <input type="number" name="no_of_week_nights" required><br>
+
+    <label>Lead Time (days)</label><br>
+    <input type="number" name="lead_time" required><br>
+
+    <label>Avg Price per Room</label><br>
+    <input type="number" step="0.01" name="avg_price_per_room" required><br>
+
+    <label>Special Requests</label><br>
+    <input type="number" name="no_of_special_requests"><br>
+
+    <label>Parking Required</label><br>
+    <select name="required_car_parking_space">
+        <option value="0">No</option>
+        <option value="1">Yes</option>
+    </select><br>
+
+    <label>Repeated Guest</label><br>
+    <select name="repeated_guest">
+        <option value="0">No</option>
+        <option value="1">Yes</option>
+    </select><br>
+
+    <label>Meal Plan</label><br>
+    <select name="type_of_meal_plan">
+        <option>Meal Plan 1</option>
+        <option>Meal Plan 2</option>
+        <option>Meal Plan 3</option>
+        <option>Not Selected</option>
+    </select><br>
+
+    <label>Room Type</label><br>
+    <select name="room_type_reserved">
+        <option>Room_Type 1</option>
+        <option>Room_Type 2</option>
+        <option>Room_Type 3</option>
+        <option>Room_Type 4</option>
+    </select><br>
+
+    <label>Market Segment</label><br>
+    <select name="market_segment_type">
+        <option>Online</option>
+        <option>Offline</option>
+        <option>Corporate</option>
+        <option>Complementary</option>
+    </select><br>
+
+    <button type="submit">Predict</button>
+</form>
+
+{% if prediction_result %}
+    <h3>Prediction: {{ prediction_result }}</h3>
+{% endif %}
+
+</body>
+</html>
